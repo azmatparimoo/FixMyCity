@@ -8,7 +8,7 @@ const { Server } = require('socket.io');
 // Load environment variables
 dotenv.config();
 
-const { connectDB } = require('./config/db');
+const { connectDB, getDbState } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const issueRoutes = require('./routes/issueRoutes');
 const adminRoutes = require('./routes/adminRoutes');
@@ -32,25 +32,39 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Serverless DB Connection Middleware (awaits DB connection before handling request)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('[DB Middleware Error]:', err);
+  }
+  next();
+});
+
 // Serve static uploaded files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Connect to MongoDB
-connectDB();
+// Health check endpoint with DB diagnostics
+app.get('/api/health', async (req, res) => {
+  await connectDB();
+  const db = getDbState();
+  res.json({
+    status: 'OK',
+    app: 'FixMyCity API',
+    database: {
+      connected: db.isConnected,
+      readyState: db.readyState, // 1 = connected, 0 = disconnected, 2 = connecting
+      lastError: db.lastError
+    },
+    timestamp: new Date()
+  });
+});
 
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/issues', issueRoutes);
 app.use('/api/admin', adminRoutes);
-
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'OK',
-    app: 'FixMyCity API',
-    timestamp: new Date()
-  });
-});
 
 // Socket.IO Events
 io.on('connection', (socket) => {

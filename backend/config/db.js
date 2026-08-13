@@ -23,7 +23,7 @@ const connectDB = async () => {
   try {
     const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/fixmycity';
     
-    if (!mongoUri || mongoUri.includes('localhost') && process.env.VERCEL) {
+    if (!mongoUri || (mongoUri.includes('localhost') && process.env.VERCEL)) {
       console.warn('[MongoDB Warning]: MONGODB_URI is not configured in Vercel Environment Variables.');
     }
 
@@ -43,10 +43,12 @@ const connectDB = async () => {
   }
 };
 
+const getIsConnected = () => isConnected || mongoose.connection.readyState === 1;
+
 const getDbState = () => ({
-  isConnected: isConnected || mongoose.connection.readyState === 1,
+  isConnected: getIsConnected(),
   readyState: mongoose.connection.readyState,
   lastError
 });
 
-module.exports = { connectDB, getDbState };
+module.exports = { connectDB, getDbState, getIsConnected };

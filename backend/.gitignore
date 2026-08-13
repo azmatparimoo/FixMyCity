@@ -1,0 +1,17 @@
+# Node Dependencies
+node_modules/
+
+# Environment Secrets
+.env
+.env.local
+*.env
+
+# Local Uploads
+uploads/*
+!uploads/.gitkeep
+
+# System logs & IDE files
+*.log
+.DS_Store
+.vscode/
+.idea/

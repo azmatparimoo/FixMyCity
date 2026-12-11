@@ -1,26 +1,26 @@
 import React from 'react';
-import { 
-  MapPin, 
-  PlusCircle, 
-  ShieldCheck, 
-  Award, 
-  Clock, 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowRight, 
-  Flame, 
-  Zap, 
+import {
+  MapPin,
+  PlusCircle,
+  ShieldCheck,
+  Award,
+  Clock,
+  CheckCircle2,
+  Sparkles,
+  ArrowRight,
+  Flame,
+  Zap,
   Globe2,
   ThumbsUp,
   Inbox
 } from 'lucide-react';
 
-export default function HomePage({ 
-  onOpenMapFeed, 
-  onOpenReportModal, 
-  issues = [], 
+export default function HomePage({
+  onOpenMapFeed,
+  onOpenReportModal,
+  issues = [],
   stats = null,
-  onSelectIssue 
+  onSelectIssue
 }) {
 
   // Pure dynamic calculations from real-time database data
@@ -45,15 +45,15 @@ export default function HomePage({
 
   return (
     <div className="flex flex-col min-h-screen bg-mesh-pattern bg-grid-pattern text-slate-100 font-sans">
-      
+
       {/* ================= HERO SECTION ================= */}
       <section className="relative pt-12 pb-16 md:pt-20 md:pb-28 overflow-hidden">
-        
+
         {/* Glow ambient background elements */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-sky-500/15 via-emerald-500/10 to-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          
+
           {/* Custom Logo Display */}
           <div className="flex justify-center mb-6">
             <div className="p-2.5 rounded-3xl bg-slate-900/90 border border-sky-500/40 shadow-2xl shadow-sky-500/25 backdrop-blur-xl hover:scale-105 transition-transform">
@@ -87,7 +87,7 @@ export default function HomePage({
 
           {/* CTA Action Buttons Container */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto">
-            
+
             {/* ELONGATED MAP FEED BUTTON */}
             <button
               onClick={onOpenMapFeed}
@@ -148,7 +148,7 @@ export default function HomePage({
       {/* ================= ACHIEVEMENTS & CIVIC IMPACT SECTION ================= */}
       <section className="py-16 bg-slate-950/60 border-y border-slate-800/80 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
               <Award className="w-4 h-4 text-amber-400" />
@@ -164,7 +164,7 @@ export default function HomePage({
 
           {/* Dynamic Achievement Badges Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            
+
             <div className="p-6 rounded-2xl glass-card hover:border-emerald-500/40 relative overflow-hidden group">
               <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center mb-4 text-emerald-400 group-hover:scale-110 transition-transform">
                 <ShieldCheck className="w-6 h-6" />
@@ -221,7 +221,7 @@ export default function HomePage({
       {/* ================= HOW IT WORKS SECTION ================= */}
       <section className="py-16 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-3">
               <Sparkles className="w-4 h-4 text-sky-400" />
@@ -233,7 +233,7 @@ export default function HomePage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            
+
             <div className="p-6 rounded-2xl glass-card relative border-t-4 border-t-sky-500">
               <div className="text-xs font-black text-sky-400 uppercase tracking-wider mb-2">Step 01</div>
               <div className="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400 mb-4">
@@ -286,7 +286,7 @@ export default function HomePage({
       {/* ================= LIVE ACTIVITY TICKER / RECENT REPORTS ================= */}
       <section className="py-16 bg-slate-950/40 border-t border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-10 gap-4">
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
@@ -318,11 +318,10 @@ export default function HomePage({
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
-                        issue.status === 'Resolved' ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40' :
-                        issue.status === 'In Progress' ? 'bg-sky-950/80 text-sky-300 border-sky-500/40' :
-                        'bg-amber-950/80 text-amber-300 border-amber-500/40'
-                      }`}>
+                      <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${issue.status === 'Resolved' ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40' :
+                          issue.status === 'In Progress' ? 'bg-sky-950/80 text-sky-300 border-sky-500/40' :
+                            'bg-amber-950/80 text-amber-300 border-amber-500/40'
+                        }`}>
                         {issue.status}
                       </span>
                       <span className="text-[11px] text-slate-400 font-medium">
@@ -381,7 +380,7 @@ export default function HomePage({
           </div>
 
           <div className="flex items-center space-x-6 text-xs text-slate-400 font-medium">
-            <span>Powered by React & Node.js</span>
+            <span>Powered by React.js & Node.js</span>
             <span>•</span>
             <span>Realtime Socket.IO Sync</span>
             <span>•</span>

@@ -61,7 +61,8 @@ const sendOTP = async (toEmail, otp) => {
     await transporter.sendMail(mailOptions);
     return { success: true, mode: 'sent' };
   } catch (error) {
-    return { success: true, mode: 'fallback', otp };
+    console.error('OTP email send failed:', error);
+    throw new Error('Failed to send OTP email. Please check mail server configuration.');
   }
 };
 
@@ -110,9 +111,10 @@ const sendReportConfirmation = async (toEmail, issue) => {
 
   try {
     await transporter.sendMail(mailOptions);
-    return { success: true };
+    return { success: true, mode: 'sent' };
   } catch (error) {
-    return { success: false };
+    console.error('OTP email send failed:', error);
+    throw new Error('Failed to send OTP email. Please check mail server configuration.');
   }
 };
 
@@ -172,9 +174,10 @@ const sendResolutionOrRejectionEmail = async (recipients, issue, status, adminCo
 
   try {
     await transporter.sendMail(mailOptions);
-    return { success: true };
+    return { success: true, mode: 'sent' };
   } catch (error) {
-    return { success: false };
+    console.error('OTP email send failed:', error);
+    throw new Error('Failed to send OTP email. Please check mail server configuration.');
   }
 };
 

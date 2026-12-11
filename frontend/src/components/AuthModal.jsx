@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { X, User, Shield, Lock, Mail, Phone, AlertCircle, ArrowRight, CheckCircle2, KeyRound, Loader2 } from 'lucide-react';
+import { X, User, Shield, Mail, AlertCircle, ArrowRight, CheckCircle2, KeyRound, Loader2 } from 'lucide-react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthModal({ isOpen, onClose }) {
   const { login, register, loading, authError } = useAuth();
-  
+
   const [isRegister, setIsRegister] = useState(false);
   const [role, setRole] = useState('citizen');
   const [name, setName] = useState('');
@@ -89,7 +89,7 @@ export default function AuthModal({ isOpen, onClose }) {
       const res = await axios.post('/api/auth/verify-otp', { email: email.trim(), otp: otpCode.trim() });
       if (res.data.success) {
         setOtpVerified(true);
-        setOtpNotice('Email verified successfully! Complete registration below.');
+        setOtpNotice('Email verified successfully. Complete registration below.');
       }
     } catch (err) {
       setErrorMsg(err.response?.data?.message || 'Invalid or expired OTP code.');
@@ -139,38 +139,42 @@ export default function AuthModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-md glass-panel rounded-2xl border border-slate-800 shadow-2xl overflow-hidden my-8">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 overflow-y-auto font-sans">
+      <div className="relative w-full max-w-md bg-white border border-black overflow-hidden my-8 text-black">
+
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
-          <div className="flex items-center space-x-2">
-            <img src="/logo.png" alt="FixMyCity" className="w-8 h-8 rounded-lg object-cover border border-sky-400/40 shadow-sm" />
-            <h3 className="font-bold text-lg text-slate-100">
+        <div className="px-6 py-4 border-b-2 border-amber-500 flex items-center justify-between bg-white">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/logo.png"
+              alt="FixMyCity"
+              className="w-8 h-8 object-cover border border-black"
+            />
+            <h3 className="font-bold text-lg text-emerald-700">
               {isRegister ? 'Create Account' : 'Sign In to FixMyCity'}
             </h3>
           </div>
           <button
             onClick={handleCloseModal}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 bg-white text-black border border-black hover:bg-neutral-100 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-left">
+
           {(errorMsg || authError) && (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+            <div className="p-3 bg-white border border-black text-red-700 text-xs font-semibold flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-red-700 flex-shrink-0" />
               <span>{errorMsg || authError}</span>
             </div>
           )}
 
           {otpNotice && (
-            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <div className="p-3 bg-white border border-black text-emerald-700 text-xs font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
               <span>{otpNotice}</span>
             </div>
           )}
@@ -178,16 +182,15 @@ export default function AuthModal({ isOpen, onClose }) {
           {/* Role selector on register */}
           {isRegister && (
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Select Account Type</label>
+              <label className="block text-xs font-bold text-black mb-1.5">Select Account Type</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setRole('citizen')}
-                  className={`py-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 border ${
-                    role === 'citizen'
-                      ? 'bg-sky-600 text-white border-sky-400 shadow-md'
-                      : 'bg-slate-900 text-slate-400 border-slate-700'
-                  }`}
+                  className={`py-2 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border border-black ${role === 'citizen'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-white text-black hover:bg-neutral-100'
+                    }`}
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Citizen</span>
@@ -195,11 +198,10 @@ export default function AuthModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setRole('admin')}
-                  className={`py-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 border ${
-                    role === 'admin'
-                      ? 'bg-amber-600 text-white border-amber-400 shadow-md'
-                      : 'bg-slate-900 text-slate-400 border-slate-700'
-                  }`}
+                  className={`py-2 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border border-black ${role === 'admin'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-white text-black hover:bg-neutral-100'
+                    }`}
                 >
                   <Shield className="w-3.5 h-3.5" />
                   <span>Municipal Admin</span>
@@ -210,13 +212,13 @@ export default function AuthModal({ isOpen, onClose }) {
 
           {isRegister && (
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+              <label className="block text-xs font-bold text-black mb-1">Full Name *</label>
               <input
                 type="text"
                 placeholder="Full Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-slate-900 text-sm text-slate-100 border border-slate-700 focus:border-sky-500 focus:outline-none"
+                className="w-full px-3.5 py-2 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700"
                 required
               />
             </div>
@@ -224,7 +226,7 @@ export default function AuthModal({ isOpen, onClose }) {
 
           {/* Email Address & OTP Send Button */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-black mb-1">
               {isRegister && role === 'admin' ? 'Admin Email Address *' : 'Email Address *'}
             </label>
             <div className="flex gap-2">
@@ -233,7 +235,7 @@ export default function AuthModal({ isOpen, onClose }) {
                 placeholder={isRegister && role === 'admin' ? 'admin@fixmycity.gov' : 'Email address'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 px-3.5 py-2 rounded-lg bg-slate-900 text-sm text-slate-100 border border-slate-700 focus:border-sky-500 focus:outline-none"
+                className="flex-1 px-3.5 py-2 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700 disabled:bg-neutral-100"
                 required
                 disabled={otpVerified}
               />
@@ -242,7 +244,7 @@ export default function AuthModal({ isOpen, onClose }) {
                   type="button"
                   onClick={handleSendOtp}
                   disabled={sendingOtp || !email}
-                  className="px-3.5 py-2 rounded-lg bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white border border-sky-500/40 text-xs font-bold transition disabled:opacity-50 flex items-center gap-1.5 flex-shrink-0"
+                  className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white border border-black text-xs font-semibold transition-colors disabled:opacity-50 flex items-center gap-1.5 flex-shrink-0"
                 >
                   {sendingOtp ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mail className="w-3.5 h-3.5" />}
                   <span>{otpStep ? 'Resend OTP' : 'Send OTP'}</span>
@@ -253,24 +255,24 @@ export default function AuthModal({ isOpen, onClose }) {
 
           {/* OTP Verification Input Step for Both Citizen and Admin */}
           {isRegister && otpStep && !otpVerified && (
-            <div className="p-3.5 rounded-xl bg-slate-900/90 border border-sky-500/40 space-y-2">
-              <label className="block text-xs font-bold text-sky-300">
+            <div className="p-3.5 bg-white border border-black space-y-2">
+              <label className="block text-xs font-bold text-emerald-700">
                 Enter 6-Digit {role === 'admin' ? 'Admin' : 'Email'} OTP *
               </label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   maxLength={6}
-                  placeholder="e.g. 849201"
+                  placeholder="849201"
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
-                  className="flex-1 px-3.5 py-2 rounded-lg bg-slate-950 text-sm text-emerald-300 font-mono tracking-widest border border-slate-700 focus:border-emerald-400 focus:outline-none"
+                  className="flex-1 px-3.5 py-2 bg-white text-sm text-black font-mono tracking-widest border border-black focus:outline-none focus:border-emerald-700"
                 />
                 <button
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={sendingOtp || !otpCode}
-                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white border border-black text-xs font-semibold transition-colors disabled:opacity-50 flex items-center gap-1"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>Verify OTP</span>
@@ -280,26 +282,26 @@ export default function AuthModal({ isOpen, onClose }) {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Password *</label>
+            <label className="block text-xs font-bold text-black mb-1">Password *</label>
             <input
               type="password"
-              placeholder="••••••••"
+              placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-900 text-sm text-slate-100 border border-slate-700 focus:border-sky-500 focus:outline-none"
+              className="w-full px-3.5 py-2 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700"
               required
             />
           </div>
 
           {isRegister && role === 'admin' && (
             <div>
-              <label className="block text-xs font-semibold text-amber-400 mb-1">Admin Passcode *</label>
+              <label className="block text-xs font-bold text-black mb-1">Admin Passcode *</label>
               <input
                 type="password"
                 placeholder="Enter Passcode"
                 value={adminSecret}
                 onChange={(e) => setAdminSecret(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-slate-900 text-sm text-amber-300 border border-amber-500/40 focus:border-amber-400 focus:outline-none"
+                className="w-full px-3.5 py-2 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700"
                 required
               />
             </div>
@@ -308,31 +310,31 @@ export default function AuthModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={loading || (isRegister && !otpVerified)}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition disabled:opacity-50 flex items-center justify-center space-x-2"
+            className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm border border-black transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
           >
             <span>{isRegister ? 'Complete Registration' : 'Sign In'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          <div className="pt-2 text-center text-xs text-slate-400">
+          <div className="pt-3 border-t border-amber-500 text-left text-xs text-neutral-700">
             {isRegister ? (
               <span>
                 Already have an account?{' '}
                 <button
                   type="button"
                   onClick={() => handleToggleMode(false)}
-                  className="text-sky-400 hover:underline font-bold"
+                  className="text-emerald-700 hover:underline font-bold"
                 >
                   Sign In
                 </button>
               </span>
             ) : (
               <span>
-                Don't have an account yet?{' '}
+                Don&apos;t have an account yet?{' '}
                 <button
                   type="button"
                   onClick={() => handleToggleMode(true)}
-                  className="text-sky-400 hover:underline font-bold"
+                  className="text-emerald-700 hover:underline font-bold"
                 >
                   Register Now
                 </button>

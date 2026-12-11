@@ -40,39 +40,39 @@ export default function HomePage({
   const recentIssues = issues.slice(0, 4);
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-950 text-slate-100 font-sans">
+    <div className="flex flex-col min-h-screen bg-white text-black font-sans">
 
       {/* ================= HERO SECTION ================= */}
-      <section className="pt-12 pb-16 md:pt-16 md:pb-24 border-b border-slate-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pt-10 pb-14 md:pt-14 md:pb-20 border-b border-black">
+        <div className="w-full px-4 sm:px-8 lg:px-12">
 
-          <div className="flex flex-col items-start text-left">
-            <div className="flex items-center gap-3 mb-6">
+          <div className="flex flex-col items-start text-left max-w-4xl">
+            <div className="flex items-center gap-3 mb-5">
               <img
                 src="/logo.png"
                 alt="FixMyCity"
-                className="w-12 h-12 rounded-lg object-cover border border-slate-800"
+                className="w-11 h-11 object-cover border border-black"
               />
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-900 border border-slate-800 text-xs font-medium text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-black text-xs font-medium text-black">
+                <span className="w-2 h-2 bg-black" />
                 Live Issue Tracking
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-4 leading-tight">
               Doorstep Waste Pickup &amp; Civic Issue Reporting
             </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg text-slate-300 mb-8 leading-relaxed">
+            <p className="max-w-2xl text-base sm:text-lg text-neutral-800 mb-7 leading-relaxed">
               Report uncollected garbage, potholes, broken streetlights, and water leaks directly on the city map. Track municipal cleanup and field repairs in real time.
             </p>
 
-            {/* Key Services Checklist (Matches Reference Layout) */}
-            <div className="mb-8 w-full">
-              <h2 className="text-lg font-bold text-emerald-400 mb-3">
+            {/* Key Services Checklist */}
+            <div className="mb-8 w-full max-w-2xl">
+              <h2 className="text-base font-bold text-black mb-2.5">
                 Key Services Covered
               </h2>
-              <ul className="space-y-2 text-sm sm:text-base text-slate-200 list-disc list-inside">
+              <ul className="space-y-1.5 text-sm sm:text-base text-black list-disc list-inside">
                 <li>Doorstep garbage pickup and sanitation clearance</li>
                 <li>Pothole patching and damaged road sign repair</li>
                 <li>Streetlight outage and water leakage resolution</li>
@@ -80,47 +80,47 @@ export default function HomePage({
               </ul>
             </div>
 
-            {/* Flat Action Buttons */}
+            {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={onOpenReportModal}
-                className="px-6 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2"
+                className="px-5 py-3 bg-black hover:bg-neutral-800 text-white font-semibold text-sm border border-black transition-colors flex items-center justify-center gap-2"
               >
-                <PlusCircle className="w-5 h-5" />
+                <PlusCircle className="w-4 h-4" />
                 <span>Report an Issue</span>
               </button>
 
               <button
                 onClick={onOpenMapFeed}
-                className="px-6 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-100 font-semibold text-sm sm:text-base border border-slate-700 transition-colors flex items-center justify-center gap-3"
+                className="px-5 py-3 bg-white hover:bg-neutral-100 text-black font-semibold text-sm border border-black transition-colors flex items-center justify-center gap-3"
               >
-                <MapPin className="w-5 h-5 text-emerald-400" />
+                <MapPin className="w-4 h-4" />
                 <span>Explore Map Feed</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 text-xs font-medium text-emerald-400 border border-slate-700">
+                <span className="px-2 py-0.5 text-xs font-medium text-black border border-black">
                   {totalIssues} {totalIssues === 1 ? 'Report' : 'Reports'}
                 </span>
-                <ArrowRight className="w-4 h-4 text-slate-400" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Flat Metrics Row */}
-          <div className="mt-12 pt-8 border-t border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-bold text-emerald-400">{resolvedIssues}</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Issues Resolved</div>
+          {/* Metrics Row */}
+          <div className="mt-10 pt-8 border-t border-black grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl">
+            <div className="p-4 bg-white border border-black text-left">
+              <div className="text-2xl sm:text-3xl font-bold text-black">{resolvedIssues}</div>
+              <div className="text-xs text-neutral-700 font-medium mt-1">Issues Resolved</div>
             </div>
-            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-bold text-white">{resolutionPercentage}%</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Resolution Rate</div>
+            <div className="p-4 bg-white border border-black text-left">
+              <div className="text-2xl sm:text-3xl font-bold text-black">{resolutionPercentage}%</div>
+              <div className="text-xs text-neutral-700 font-medium mt-1">Resolution Rate</div>
             </div>
-            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-bold text-sky-400">{inProgressIssues}</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">In Progress</div>
+            <div className="p-4 bg-white border border-black text-left">
+              <div className="text-2xl sm:text-3xl font-bold text-black">{inProgressIssues}</div>
+              <div className="text-xs text-neutral-700 font-medium mt-1">In Progress</div>
             </div>
-            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-bold text-amber-400">{activeCitizensCount}</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Active Reporters</div>
+            <div className="p-4 bg-white border border-black text-left">
+              <div className="text-2xl sm:text-3xl font-bold text-black">{activeCitizensCount}</div>
+              <div className="text-xs text-neutral-700 font-medium mt-1">Active Reporters</div>
             </div>
           </div>
 
@@ -128,73 +128,81 @@ export default function HomePage({
       </section>
 
       {/* ================= CATEGORY STATUS SECTION ================= */}
-      <section className="py-14 bg-slate-900/40 border-b border-slate-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 bg-white border-b border-black">
+        <div className="w-full px-4 sm:px-8 lg:px-12">
 
-          <div className="mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <div className="mb-7 text-left">
+            <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight">
               Resolution Summary by Category
             </h2>
-            <p className="text-slate-400 text-sm mt-1">
+            <p className="text-neutral-700 text-sm mt-1">
               Live counts based on verified field updates.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl">
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="w-10 h-10 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center mb-4 text-emerald-400">
-                <ShieldCheck className="w-5 h-5" />
+            <div className="p-5 bg-white border border-black text-left flex flex-col justify-between">
+              <div>
+                <div className="w-9 h-9 bg-white border border-black flex items-center justify-center mb-4 text-black">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <h3 className="text-base font-bold text-black mb-1">Waste &amp; Sanitation</h3>
+                <p className="text-xs text-neutral-700 mb-4 leading-relaxed">
+                  Garbage pickups and street cleaning completed by sanitation crews.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Waste &amp; Sanitation</h3>
-              <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-                Garbage pickups and street cleaning completed by sanitation crews.
-              </p>
-              <div className="flex items-center justify-between text-xs font-semibold text-emerald-400 bg-slate-950 px-3 py-2 rounded border border-slate-800">
+              <div className="pt-2.5 border-t border-black flex items-center justify-between text-xs font-semibold text-black">
                 <span>{garbageResolvedCount} Cleared</span>
-                <span>Sanitation</span>
+                <span className="text-neutral-700 font-normal">Sanitation</span>
               </div>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="w-10 h-10 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center mb-4 text-sky-400">
-                <Zap className="w-5 h-5" />
+            <div className="p-5 bg-white border border-black text-left flex flex-col justify-between">
+              <div>
+                <div className="w-9 h-9 bg-white border border-black flex items-center justify-center mb-4 text-black">
+                  <Zap className="w-4 h-4" />
+                </div>
+                <h3 className="text-base font-bold text-black mb-1">Roads &amp; Signage</h3>
+                <p className="text-xs text-neutral-700 mb-4 leading-relaxed">
+                  Potholes filled and damaged road signs replaced.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Roads &amp; Signage</h3>
-              <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-                Potholes filled and damaged road signs replaced.
-              </p>
-              <div className="flex items-center justify-between text-xs font-semibold text-sky-400 bg-slate-950 px-3 py-2 rounded border border-slate-800">
+              <div className="pt-2.5 border-t border-black flex items-center justify-between text-xs font-semibold text-black">
                 <span>{roadResolvedCount} Repaired</span>
-                <span>Roadways</span>
+                <span className="text-neutral-700 font-normal">Roadways</span>
               </div>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="w-10 h-10 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center mb-4 text-teal-400">
-                <Globe2 className="w-5 h-5" />
+            <div className="p-5 bg-white border border-black text-left flex flex-col justify-between">
+              <div>
+                <div className="w-9 h-9 bg-white border border-black flex items-center justify-center mb-4 text-black">
+                  <Globe2 className="w-4 h-4" />
+                </div>
+                <h3 className="text-base font-bold text-black mb-1">Lights &amp; Water</h3>
+                <p className="text-xs text-neutral-700 mb-4 leading-relaxed">
+                  Streetlights repaired and water leaks sealed by utility teams.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Lights &amp; Water</h3>
-              <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-                Streetlights repaired and water leaks sealed by utility teams.
-              </p>
-              <div className="flex items-center justify-between text-xs font-semibold text-teal-400 bg-slate-950 px-3 py-2 rounded border border-slate-800">
+              <div className="pt-2.5 border-t border-black flex items-center justify-between text-xs font-semibold text-black">
                 <span>{utilityResolvedCount} Restored</span>
-                <span>Utilities</span>
+                <span className="text-neutral-700 font-normal">Utilities</span>
               </div>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="w-10 h-10 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center mb-4 text-amber-400">
-                <AlertCircle className="w-5 h-5" />
+            <div className="p-5 bg-white border border-black text-left flex flex-col justify-between">
+              <div>
+                <div className="w-9 h-9 bg-white border border-black flex items-center justify-center mb-4 text-black">
+                  <AlertCircle className="w-4 h-4" />
+                </div>
+                <h3 className="text-base font-bold text-black mb-1">Pending Review</h3>
+                <p className="text-xs text-neutral-700 mb-4 leading-relaxed">
+                  Logged reports awaiting inspection and crew assignment.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Pending Review</h3>
-              <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-                Logged reports awaiting inspection and crew assignment.
-              </p>
-              <div className="flex items-center justify-between text-xs font-semibold text-amber-400 bg-slate-950 px-3 py-2 rounded border border-slate-800">
+              <div className="pt-2.5 border-t border-black flex items-center justify-between text-xs font-semibold text-black">
                 <span>{pendingIssues} Pending</span>
-                <span>In Queue</span>
+                <span className="text-neutral-700 font-normal">In Queue</span>
               </div>
             </div>
 
@@ -203,60 +211,60 @@ export default function HomePage({
       </section>
 
       {/* ================= HOW IT WORKS SECTION ================= */}
-      <section className="py-14 border-b border-slate-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 bg-white border-b border-black">
+        <div className="w-full px-4 sm:px-8 lg:px-12">
 
-          <div className="mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <div className="mb-7 text-left">
+            <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight">
               How It Works
             </h2>
-            <p className="text-slate-400 text-sm mt-1">
+            <p className="text-neutral-700 text-sm mt-1">
               Four steps from report submission to verified resolution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl">
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Step 01</div>
-              <div className="w-9 h-9 rounded-md bg-slate-800 flex items-center justify-center text-emerald-400 mb-3">
+            <div className="p-5 bg-white border border-black text-left">
+              <div className="text-xs font-bold text-black uppercase tracking-wider mb-2">Step 01</div>
+              <div className="w-9 h-9 bg-white border border-black flex items-center justify-center text-black mb-3">
                 <MapPin className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1.5">Pin Location</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <h3 className="text-base font-bold text-black mb-1.5">Pin Location</h3>
+              <p className="text-xs text-neutral-700 leading-relaxed">
                 Select the exact spot on the map and attach a photo of the problem.
               </p>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Step 02</div>
-              <div className="w-9 h-9 rounded-md bg-slate-800 flex items-center justify-center text-emerald-400 mb-3">
+            <div className="p-5 bg-white border border-black text-left">
+              <div className="text-xs font-bold text-black uppercase tracking-wider mb-2">Step 02</div>
+              <div className="w-9 h-9 bg-white border border-black flex items-center justify-center text-black mb-3">
                 <Zap className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1.5">Assign Department</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <h3 className="text-base font-bold text-black mb-1.5">Assign Department</h3>
+              <p className="text-xs text-neutral-700 leading-relaxed">
                 Reports are routed to sanitation, roads, water, or electrical teams.
               </p>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Step 03</div>
-              <div className="w-9 h-9 rounded-md bg-slate-800 flex items-center justify-center text-emerald-400 mb-3">
+            <div className="p-5 bg-white border border-black text-left">
+              <div className="text-xs font-bold text-black uppercase tracking-wider mb-2">Step 03</div>
+              <div className="w-9 h-9 bg-white border border-black flex items-center justify-center text-black mb-3">
                 <Clock className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1.5">Track Status</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <h3 className="text-base font-bold text-black mb-1.5">Track Status</h3>
+              <p className="text-xs text-neutral-700 leading-relaxed">
                 Follow live progress as status moves from Pending to In Progress and Resolved.
               </p>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Step 04</div>
-              <div className="w-9 h-9 rounded-md bg-slate-800 flex items-center justify-center text-emerald-400 mb-3">
+            <div className="p-5 bg-white border border-black text-left">
+              <div className="text-xs font-bold text-black uppercase tracking-wider mb-2">Step 04</div>
+              <div className="w-9 h-9 bg-white border border-black flex items-center justify-center text-black mb-3">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1.5">Confirm Fix</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <h3 className="text-base font-bold text-black mb-1.5">Confirm Fix</h3>
+              <p className="text-xs text-neutral-700 leading-relaxed">
                 Review the completion update once the issue is cleared on site.
               </p>
             </div>
@@ -266,27 +274,27 @@ export default function HomePage({
       </section>
 
       {/* ================= RECENT REPORTS SECTION ================= */}
-      <section className="py-14">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 bg-white">
+        <div className="w-full px-4 sm:px-8 lg:px-12">
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
-            <div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-7 gap-4 max-w-6xl">
+            <div className="text-left">
               <div className="flex items-center gap-2.5">
-                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight">
                   Recent Reports
                 </h2>
-                <span className="text-xs px-2.5 py-0.5 rounded bg-slate-900 text-emerald-400 font-medium border border-slate-800">
+                <span className="text-xs px-2 py-0.5 bg-white text-black font-medium border border-black">
                   {issues.length} Total
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              <p className="text-xs sm:text-sm text-neutral-700 mt-1">
                 Latest issues submitted across the city
               </p>
             </div>
 
             <button
               onClick={onOpenMapFeed}
-              className="px-4 py-2 rounded-lg text-xs font-semibold text-emerald-400 bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-semibold text-black bg-white border border-black hover:bg-neutral-100 transition-colors flex items-center gap-1.5"
             >
               <span>View All on Map</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -294,44 +302,37 @@ export default function HomePage({
           </div>
 
           {recentIssues.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl">
               {recentIssues.map((issue) => (
                 <div
                   key={issue._id || issue.id}
                   onClick={() => onSelectIssue && onSelectIssue(issue)}
-                  className="p-5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 cursor-pointer transition-colors flex flex-col justify-between"
+                  className="p-5 bg-white border border-black hover:bg-neutral-50 cursor-pointer transition-colors flex flex-col justify-between text-left"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span
-                        className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${issue.status === 'Resolved'
-                            ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
-                            : issue.status === 'In Progress'
-                              ? 'bg-sky-950 text-sky-400 border-sky-800'
-                              : 'bg-amber-950 text-amber-400 border-amber-800'
-                          }`}
-                      >
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-black text-black bg-white">
                         {issue.status}
                       </span>
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-neutral-700 font-medium">
                         {issue.category || 'General'}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-white mb-2 line-clamp-1">
+                    <h4 className="text-sm font-bold text-black mb-2 line-clamp-1">
                       {issue.title}
                     </h4>
-                    <p className="text-xs text-slate-400 line-clamp-2 mb-4">
+                    <p className="text-xs text-neutral-700 line-clamp-2 mb-4">
                       {issue.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <div className="pt-3 border-t border-black flex items-center justify-between text-xs text-black">
                     <span className="flex items-center gap-1">
-                      <ThumbsUp className="w-3.5 h-3.5 text-emerald-400" />
+                      <ThumbsUp className="w-3.5 h-3.5" />
                       <span>{issue.upvotes?.length || issue.upvotes || 0}</span>
                     </span>
-                    <span className="text-emerald-400 font-medium">
+                    <span className="font-semibold">
                       Details &rarr;
                     </span>
                   </div>
@@ -339,17 +340,17 @@ export default function HomePage({
               ))}
             </div>
           ) : (
-            <div className="p-8 rounded-lg bg-slate-900 border border-slate-800 text-center flex flex-col items-center justify-center space-y-3">
-              <div className="w-10 h-10 rounded-md bg-slate-800 flex items-center justify-center text-emerald-400 border border-slate-700">
-                <Inbox className="w-5 h-5" />
+            <div className="p-8 bg-white border border-black text-left max-w-6xl flex flex-col items-start space-y-3">
+              <div className="w-9 h-9 bg-white flex items-center justify-center text-black border border-black">
+                <Inbox className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-white">No Reports Logged Yet</h3>
-              <p className="text-xs text-slate-400 max-w-sm">
+              <h3 className="text-base font-bold text-black">No Reports Logged Yet</h3>
+              <p className="text-xs text-neutral-700 max-w-md">
                 There are currently no active issues. Submit a report or open the map to pin a location.
               </p>
               <button
                 onClick={onOpenReportModal}
-                className="mt-1 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors"
+                className="mt-1 px-4 py-2 bg-black hover:bg-neutral-800 text-white font-semibold text-xs border border-black transition-colors"
               >
                 Submit First Report
               </button>
@@ -360,19 +361,19 @@ export default function HomePage({
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="mt-auto border-t border-slate-800 bg-slate-950 py-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="mt-auto border-t border-black bg-white py-7">
+        <div className="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded bg-emerald-600 flex items-center justify-center text-white">
+            <div className="w-7 h-7 bg-black flex items-center justify-center text-white">
               <MapPin className="w-4 h-4" />
             </div>
-            <div>
-              <span className="font-bold text-sm text-white">FixMyCity</span>
-              <p className="text-xs text-slate-400">Civic Issue &amp; Waste Pickup Tracker</p>
+            <div className="text-left">
+              <span className="font-bold text-sm text-black">FixMyCity</span>
+              <p className="text-xs text-neutral-700">Civic Issue &amp; Waste Pickup Tracker</p>
             </div>
           </div>
 
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-neutral-700">
             &copy; {new Date().getFullYear()} FixMyCity. All rights reserved.
           </div>
         </div>

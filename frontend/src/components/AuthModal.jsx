@@ -66,9 +66,6 @@ export default function AuthModal({ isOpen, onClose }) {
       if (res.data.success) {
         setOtpStep(true);
         setOtpNotice(res.data.message);
-        if (res.data.devOtp) {
-          setOtpCode(res.data.devOtp);
-        }
       }
     } catch (err) {
       setErrorMsg(err.response?.data?.message || 'Failed to send verification OTP.');
@@ -188,8 +185,8 @@ export default function AuthModal({ isOpen, onClose }) {
                   type="button"
                   onClick={() => setRole('citizen')}
                   className={`py-2 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border border-black ${role === 'citizen'
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-white text-black hover:bg-neutral-100'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-white text-black hover:bg-neutral-100'
                     }`}
                 >
                   <User className="w-3.5 h-3.5" />
@@ -199,8 +196,8 @@ export default function AuthModal({ isOpen, onClose }) {
                   type="button"
                   onClick={() => setRole('admin')}
                   className={`py-2 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border border-black ${role === 'admin'
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-white text-black hover:bg-neutral-100'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-white text-black hover:bg-neutral-100'
                     }`}
                 >
                   <Shield className="w-3.5 h-3.5" />

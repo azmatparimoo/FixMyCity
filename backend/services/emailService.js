@@ -62,7 +62,7 @@ const sendOTP = async (toEmail, otp) => {
     return { success: true, mode: 'sent' };
   } catch (error) {
     console.error('OTP email send failed:', error);
-    throw new Error('Failed to send OTP email. Please check mail server configuration.');
+    throw new Error(`Failed to send OTP email: ${error.message}`);
   }
 };
 
@@ -114,7 +114,7 @@ const sendReportConfirmation = async (toEmail, issue) => {
     return { success: true, mode: 'sent' };
   } catch (error) {
     console.error('OTP email send failed:', error);
-    throw new Error('Failed to send OTP email. Please check mail server configuration.');
+    throw new Error(`Failed to send OTP email: ${error.message}`);
   }
 };
 
@@ -177,7 +177,7 @@ const sendResolutionOrRejectionEmail = async (recipients, issue, status, adminCo
     return { success: true, mode: 'sent' };
   } catch (error) {
     console.error('OTP email send failed:', error);
-    throw new Error('Failed to send OTP email. Please check mail server configuration.');
+    throw new Error(`Failed to send OTP email: ${error.message}`);
   }
 };
 

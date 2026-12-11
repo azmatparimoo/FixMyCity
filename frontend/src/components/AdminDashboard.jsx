@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  Shield, 
-  Search, 
-  Eye, 
-  CheckCircle2, 
-  Clock, 
-  AlertTriangle,
-  ListFilter,
+import {
+  Shield,
+  Search,
+  Eye,
   Layers,
   Lock
 } from 'lucide-react';
@@ -23,7 +19,7 @@ export default function AdminDashboard({ issues = [], stats, onSelectIssue, onRe
     try {
       await axios.patch(`/api/admin/issues/${issueId}/status`, {
         status: newStatus,
-        comment: `Updated via Admin Pipeline to ${newStatus}`
+        comment: `Updated via Admin Dashboard to ${newStatus}`
       });
       if (onRefresh) onRefresh();
     } catch (err) {
@@ -49,48 +45,50 @@ export default function AdminDashboard({ issues = [], stats, onSelectIssue, onRe
   });
 
   return (
-    <div className="min-h-screen bg-admin-pattern py-8 px-4 sm:px-6 lg:px-8 text-slate-100 font-sans">
-      
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen bg-white py-8 px-4 sm:px-8 lg:px-12 text-black font-sans">
 
-        {/* ================= DEDICATED ADMIN PIPELINE HEADER ================= */}
-        <div className="admin-glass-panel p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-500/10">
-              <Shield className="w-7 h-7" />
+      <div className="w-full space-y-6">
+
+        {/* ================= ADMIN HEADER ================= */}
+        <div className="bg-white border-b-2 border-amber-500 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 text-left">
+            <div className="w-11 h-11 bg-emerald-600 border border-black flex items-center justify-center text-white flex-shrink-0">
+              <Shield className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-black text-white tracking-tight">Admin Resolution Pipeline</h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-widest">
+                <h1 className="text-2xl font-bold text-emerald-700 tracking-tight">
+                  Admin Resolution Dashboard
+                </h1>
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-white text-black border border-black uppercase tracking-wider">
                   Officer Portal
                 </span>
               </div>
-              <p className="text-xs text-amber-200/70 mt-0.5">
-                Exclusive officer workflow: execute status transitions & oversee municipal complaints.
+              <p className="text-xs text-neutral-700 mt-0.5">
+                Review reported issues, update field progress, and mark complaints resolved.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 text-xs font-semibold px-4 py-2 rounded-xl bg-slate-900/90 border border-amber-500/30 text-amber-300">
-            <Layers className="w-4 h-4 text-amber-400" />
-            <span>Total Complaints: <strong className="text-white font-extrabold">{issues.length}</strong></span>
+          <div className="flex items-center gap-2 text-xs font-semibold px-3.5 py-2 bg-white border border-black text-black">
+            <Layers className="w-4 h-4 text-emerald-600" />
+            <span>Total Complaints: <strong className="font-bold">{issues.length}</strong></span>
           </div>
         </div>
 
         {/* ================= CONTROLS: SEARCH & FILTERS ================= */}
-        <div className="admin-glass-panel p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white border border-black p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 flex-1">
-            
+
             {/* Search Input */}
             <div className="relative flex-1 min-w-[240px]">
-              <Search className="w-4 h-4 text-amber-400/70 absolute left-3.5 top-3" />
+              <Search className="w-4 h-4 text-neutral-600 absolute left-3 top-2.5" />
               <input
                 type="text"
-                placeholder="Search complaint title, location, or description..."
+                placeholder="Search title, location, or description..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-950/90 text-xs text-slate-100 border border-amber-500/30 focus:outline-none focus:border-amber-400"
+                className="w-full pl-9 pr-3 py-2 bg-white text-xs text-black border border-black focus:outline-none focus:border-emerald-700"
               />
             </div>
 
@@ -98,20 +96,20 @@ export default function AdminDashboard({ issues = [], stats, onSelectIssue, onRe
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3.5 py-2 rounded-xl bg-slate-950/90 text-xs font-semibold text-slate-200 border border-amber-500/30 focus:outline-none focus:border-amber-400"
+              className="px-3.5 py-2 bg-white text-xs font-semibold text-black border border-black focus:outline-none focus:border-emerald-700"
             >
               <option value="All">All Statuses</option>
-              <option value="Pending">Pending ⏳</option>
-              <option value="In Progress">In Progress 🚚</option>
-              <option value="Resolved">Resolved (Solved) ✓</option>
-              <option value="Rejected">Rejected ✕</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Rejected">Rejected</option>
             </select>
 
             {/* Category Filter */}
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="px-3.5 py-2 rounded-xl bg-slate-950/90 text-xs font-semibold text-slate-200 border border-amber-500/30 focus:outline-none focus:border-amber-400"
+              className="px-3.5 py-2 bg-white text-xs font-semibold text-black border border-black focus:outline-none focus:border-emerald-700"
             >
               <option value="All">All Categories</option>
               <option value="Pothole">Potholes</option>
@@ -123,77 +121,75 @@ export default function AdminDashboard({ issues = [], stats, onSelectIssue, onRe
 
           </div>
 
-          <div className="text-xs text-amber-300/80 font-bold px-2">
-            Pipeline Queue: <span className="text-white">{filteredIssues.length}</span>
+          <div className="text-xs text-black font-semibold px-1">
+            Showing: <span className="font-bold text-emerald-700">{filteredIssues.length}</span>
           </div>
         </div>
 
-        {/* ================= PURE ADMIN PIPELINE MANAGEMENT TABLE ================= */}
-        <div className="admin-glass-panel rounded-3xl overflow-hidden">
+        {/* ================= ADMIN MANAGEMENT TABLE ================= */}
+        <div className="bg-white border border-black overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-950/95 border-b border-amber-500/30 text-[11px] font-black text-amber-400 uppercase tracking-wider">
-                  <th className="py-4 px-5">Category & Title</th>
-                  <th className="py-4 px-5">Location</th>
-                  <th className="py-4 px-5">Priority</th>
-                  <th className="py-4 px-5">Reported By</th>
-                  <th className="py-4 px-5">Admin Status Pipeline</th>
-                  <th className="py-4 px-5 text-right">Action</th>
+                <tr className="bg-white border-b-2 border-amber-500 text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
+                  <th className="py-3.5 px-5">Category &amp; Title</th>
+                  <th className="py-3.5 px-5">Location</th>
+                  <th className="py-3.5 px-5">Priority</th>
+                  <th className="py-3.5 px-5">Reported By</th>
+                  <th className="py-3.5 px-5">Status</th>
+                  <th className="py-3.5 px-5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 text-xs text-slate-200">
+              <tbody className="divide-y divide-black text-xs text-black">
                 {filteredIssues.length > 0 ? (
                   filteredIssues.map((issue) => {
                     const isHandledLocked = issue.status === 'Resolved' || issue.status === 'Rejected';
                     return (
-                      <tr key={issue._id || issue.id} className="hover:bg-amber-950/20 transition">
-                        
+                      <tr key={issue._id || issue.id} className="hover:bg-neutral-50 transition-colors">
+
                         {/* Title & Category */}
-                        <td className="py-4 px-5">
-                          <div className="flex items-center space-x-3">
+                        <td className="py-3.5 px-5">
+                          <div className="flex items-center gap-3">
                             {issue.imageUrl && (
                               <img
-                                src={issue.imageUrl.startsWith('/') ? issue.imageUrl : issue.imageUrl}
+                                src={issue.imageUrl}
                                 alt=""
-                                className="w-10 h-10 rounded-xl object-cover border border-amber-500/30 flex-shrink-0"
+                                className="w-10 h-10 object-cover border border-black flex-shrink-0"
                               />
                             )}
                             <div>
-                              <span className="text-[10px] font-extrabold text-amber-400 block uppercase tracking-wider">
+                              <span className="text-[10px] font-bold text-neutral-700 block uppercase tracking-wider">
                                 {issue.category}
                               </span>
-                              <span className="font-bold text-slate-100 line-clamp-1">{issue.title}</span>
+                              <span className="font-bold text-emerald-700 line-clamp-1">
+                                {issue.title}
+                              </span>
                             </div>
                           </div>
                         </td>
 
                         {/* Location */}
-                        <td className="py-4 px-5 text-slate-400 font-mono text-[11px]">
-                          <span className="line-clamp-1 max-w-xs">{issue.address || 'Geo-Tagged Location'}</span>
+                        <td className="py-3.5 px-5 text-neutral-800 text-[11px]">
+                          <span className="line-clamp-1 max-w-xs">{issue.address || 'Pinned Location'}</span>
                         </td>
 
                         {/* Priority */}
-                        <td className="py-4 px-5">
-                          <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
-                            issue.priority === 'Urgent' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' :
-                            issue.priority === 'High' ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40' :
-                            'bg-slate-900 text-slate-300 border border-slate-700'
-                          }`}>
+                        <td className="py-3.5 px-5">
+                          <span className="px-2 py-0.5 bg-white text-black border border-black text-[10px] font-bold uppercase tracking-wider">
                             {issue.priority || 'Medium'}
                           </span>
                         </td>
 
                         {/* Reported By */}
-                        <td className="py-4 px-5 text-slate-300 font-medium">
+                        <td className="py-3.5 px-5 text-black font-medium">
                           {issue.reporter?.name || 'Citizen'}
                         </td>
 
-                        {/* Admin Pipeline Status Selector - Disabled once Resolved or Rejected */}
-                        <td className="py-4 px-5">
+                        {/* Admin Status Selector - Disabled once Resolved or Rejected */}
+                        <td className="py-3.5 px-5">
                           {isHandledLocked ? (
-                            <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-slate-900 text-slate-400 border border-slate-800">
-                              <Lock className="w-3 h-3 text-emerald-400" />
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-neutral-100 text-black border border-black">
+                              <Lock className="w-3 h-3 text-emerald-600" />
                               <span>{issue.status} (Locked)</span>
                             </div>
                           ) : (
@@ -201,24 +197,21 @@ export default function AdminDashboard({ issues = [], stats, onSelectIssue, onRe
                               disabled={updatingId === (issue._id || issue.id)}
                               value={issue.status}
                               onChange={(e) => handleQuickStatusChange(issue._id || issue.id, e.target.value)}
-                              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border focus:outline-none cursor-pointer shadow-md transition ${
-                                issue.status === 'In Progress' ? 'bg-sky-950 text-sky-300 border-sky-500/50' :
-                                'bg-amber-950 text-amber-300 border-amber-500/50'
-                              }`}
+                              className="px-2.5 py-1.5 bg-white text-black text-xs font-semibold border border-black focus:outline-none focus:border-emerald-700 cursor-pointer"
                             >
-                              <option value="Pending">Pending ⏳</option>
-                              <option value="In Progress">In Progress 🚚</option>
-                              <option value="Resolved">Resolved (Solved) ✓</option>
-                              <option value="Rejected">Rejected ✕</option>
+                              <option value="Pending">Pending</option>
+                              <option value="In Progress">In Progress</option>
+                              <option value="Resolved">Resolved</option>
+                              <option value="Rejected">Rejected</option>
                             </select>
                           )}
                         </td>
 
                         {/* Manage Button */}
-                        <td className="py-4 px-5 text-right">
+                        <td className="py-3.5 px-5 text-right">
                           <button
                             onClick={() => onSelectIssue(issue)}
-                            className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/40 text-xs font-bold transition inline-flex items-center gap-1.5 shadow"
+                            className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border border-black text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             <span>{isHandledLocked ? 'View' : 'Manage'}</span>
@@ -230,8 +223,8 @@ export default function AdminDashboard({ issues = [], stats, onSelectIssue, onRe
                   })
                 ) : (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-500 italic">
-                      No complaints currently match the selected pipeline filters.
+                    <td colSpan={6} className="py-10 text-center text-neutral-600">
+                      No complaints match the selected filters.
                     </td>
                   </tr>
                 )}

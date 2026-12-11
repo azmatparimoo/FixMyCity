@@ -1,63 +1,37 @@
 import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { MapPin, LocateFixed, Eye, Filter, CheckCircle2, Clock, AlertTriangle, XCircle, Flame } from 'lucide-react';
+import { MapPin, LocateFixed, Eye, CheckCircle2, Clock, AlertTriangle, XCircle, Flame } from 'lucide-react';
 
-// Helper to create custom HTML markers with color coding by Category and Status
+// Helper to create clean flat Leaflet markers without emojis
 const createCustomMarkerIcon = (category, status) => {
-  let bgColor = 'bg-amber-500';
-  let ringColor = 'ring-amber-400';
-  let symbol = '⚠️';
-
-  switch (category) {
-    case 'Pothole':
-      bgColor = 'bg-amber-600';
-      symbol = '🕳️';
-      break;
-    case 'Streetlight':
-      bgColor = 'bg-yellow-500';
-      symbol = '💡';
-      break;
-    case 'Garbage':
-      bgColor = 'bg-rose-600';
-      symbol = '🗑️';
-      break;
-    case 'Water Leakage':
-      bgColor = 'bg-sky-500';
-      symbol = '💧';
-      break;
-    case 'Road Sign':
-      bgColor = 'bg-indigo-600';
-      symbol = '🚧';
-      break;
-    default:
-      bgColor = 'bg-purple-600';
-      symbol = '📍';
-  }
-
-  if (status === 'Resolved') {
-    bgColor = 'bg-emerald-500';
-    ringColor = 'ring-emerald-400';
-  } else if (status === 'In Progress') {
-    bgColor = 'bg-blue-500';
-    ringColor = 'ring-blue-400';
-  } else if (status === 'Rejected') {
-    bgColor = 'bg-slate-600';
-    ringColor = 'ring-slate-500';
-  }
+  const isResolved = status === 'Resolved';
+  const bg = isResolved ? '#059669' : '#16a34a';
 
   const html = `
-    <div class="custom-marker-pin ${bgColor} ring-4 ${ringColor}/40">
-      <span style="font-size: 16px;">${symbol}</span>
+    <div style="
+      width: 30px;
+      height: 30px;
+      background: ${bg};
+      border: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    ">
+      ${(category || 'I').charAt(0).toUpperCase()}
     </div>
   `;
 
   return L.divIcon({
-    html: html,
+    html,
     className: 'custom-leaflet-marker',
-    iconSize: [38, 38],
-    iconAnchor: [19, 38],
-    popupAnchor: [0, -38]
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
   });
 };
 
@@ -120,7 +94,7 @@ export default function MapView({
             onLocationSelected({ lat: pos.coords.latitude, lng: pos.coords.longitude });
           }
         },
-        (err) => {
+        () => {
           alert('Unable to retrieve location. Please grant location permissions in browser.');
         }
       );
@@ -130,50 +104,66 @@ export default function MapView({
   const getStatusBadge = (status) => {
     switch (status) {
       case 'Resolved':
-        return <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Resolved</span>;
+        return (
+          <span className="px-2 py-0.5 text-[11px] font-bold bg-emerald-600 text-white border border-black flex items-center gap-1">
+            <CheckCircle2 className="w-3 h-3" /> Resolved
+          </span>
+        );
       case 'In Progress':
-        return <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center gap-1"><Clock className="w-3 h-3 animate-spin" /> In Progress</span>;
+        return (
+          <span className="px-2 py-0.5 text-[11px] font-bold bg-white text-black border border-black flex items-center gap-1">
+            <Clock className="w-3 h-3 text-emerald-600" /> In Progress
+          </span>
+        );
       case 'Rejected':
-        return <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-500/20 text-slate-400 border border-slate-500/30 flex items-center gap-1"><XCircle className="w-3 h-3" /> Rejected</span>;
+        return (
+          <span className="px-2 py-0.5 text-[11px] font-bold bg-neutral-100 text-black border border-black flex items-center gap-1">
+            <XCircle className="w-3 h-3" /> Rejected
+          </span>
+        );
       default:
-        return <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> Pending</span>;
+        return (
+          <span className="px-2 py-0.5 text-[11px] font-bold bg-white text-black border border-black flex items-center gap-1">
+            <AlertTriangle className="w-3 h-3 text-emerald-600" /> Pending
+          </span>
+        );
     }
   };
 
   return (
-    <div className="relative w-full h-[calc(100vh-4.25rem)] bg-slate-950 flex flex-col">
-      
+    <div className="relative w-full h-[calc(100vh-4.25rem)] bg-white flex flex-col font-sans text-black">
+
       {/* Top Floating Control Bar */}
       <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap gap-2 items-center justify-between pointer-events-auto">
-        
+
         {/* Search & Category Filter */}
-        <div className="glass-panel p-2 rounded-xl flex flex-wrap gap-2 items-center shadow-2xl border border-white/10 max-w-3xl">
+        <div className="bg-white p-2 flex flex-wrap gap-2 items-center border border-black max-w-3xl">
           <input
             type="text"
             placeholder="Search complaints, area..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900/90 text-sm text-slate-100 border border-slate-700/60 focus:outline-none focus:border-sky-500 w-44 sm:w-60"
+            className="px-3 py-1.5 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700 w-44 sm:w-60"
           />
 
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900/90 text-sm text-slate-200 border border-slate-700/60 focus:outline-none focus:border-sky-500"
+            className="px-3 py-1.5 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700"
           >
             <option value="All">All Categories</option>
-            <option value="Pothole">🕳️ Pothole</option>
-            <option value="Streetlight">💡 Streetlight</option>
-            <option value="Garbage">🗑️ Garbage Overflow</option>
-            <option value="Water Leakage">💧 Water Leakage</option>
-            <option value="Road Sign">🚧 Road Sign</option>
-            <option value="Other">📍 Other</option>
+            <option value="Pothole">Pothole</option>
+            <option value="Streetlight">Streetlight</option>
+            <option value="Garbage">Garbage Overflow</option>
+            <option value="Water Leakage">Water Leakage</option>
+            <option value="Road Sign">Road Sign</option>
+            <option value="Other">Other</option>
           </select>
 
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900/90 text-sm text-slate-200 border border-slate-700/60 focus:outline-none focus:border-sky-500"
+            className="px-3 py-1.5 bg-white text-sm text-black border border-black focus:outline-none focus:border-emerald-700"
           >
             <option value="All">All Statuses</option>
             <option value="Pending">Pending</option>
@@ -185,18 +175,18 @@ export default function MapView({
         {/* Locate Me Action Button */}
         <button
           onClick={handleLocateMe}
-          className="glass-panel px-3.5 py-2 rounded-xl text-xs font-bold text-sky-400 border border-sky-500/30 hover:bg-sky-500/20 shadow-xl transition flex items-center space-x-2"
+          className="bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white border border-black transition-colors flex items-center gap-2"
         >
-          <LocateFixed className="w-4 h-4 text-sky-400" />
+          <LocateFixed className="w-4 h-4" />
           <span className="hidden sm:inline">My Location</span>
         </button>
       </div>
 
       {/* Location Picker Banner Overlay when user is selecting coordinates for new issue */}
       {isPickingLocation && (
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-2xl animate-bounce flex items-center space-x-2">
-          <MapPin className="w-5 h-5 animate-pulse" />
-          <span>Click anywhere on the map to set complaint location!</span>
+        <div className="absolute top-20 left-4 z-30 bg-emerald-600 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 border border-black flex items-center gap-2">
+          <MapPin className="w-4 h-4" />
+          <span>Click anywhere on the map to set report location.</span>
         </div>
       )}
 
@@ -232,27 +222,27 @@ export default function MapView({
               icon={createCustomMarkerIcon(issue.category, issue.status)}
             >
               <Popup>
-                <div className="p-2 max-w-xs space-y-2">
+                <div className="p-2 max-w-xs space-y-2 text-left text-black bg-white font-sans">
                   {issue.imageUrl && (
                     <img
-                      src={issue.imageUrl.startsWith('/') ? issue.imageUrl : issue.imageUrl}
+                      src={issue.imageUrl}
                       alt={issue.title}
-                      className="w-full h-28 object-cover rounded-lg border border-slate-700"
+                      className="w-full h-28 object-cover border border-black"
                     />
                   )}
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-sky-400">{issue.category}</span>
+                  <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-500">
+                    <span className="text-xs font-bold text-black">{issue.category}</span>
                     {getStatusBadge(issue.status)}
                   </div>
-                  <h4 className="font-bold text-sm text-slate-100 line-clamp-1">{issue.title}</h4>
-                  <p className="text-xs text-slate-300 line-clamp-2">{issue.description}</p>
-                  <div className="pt-2 flex items-center justify-between border-t border-slate-800">
-                    <span className="text-[11px] text-slate-400 flex items-center gap-1">
-                      <Flame className="w-3 h-3 text-orange-400" /> {issue.upvotes?.length || 0} Upvotes
+                  <h4 className="font-bold text-sm text-emerald-700 line-clamp-1">{issue.title}</h4>
+                  <p className="text-xs text-neutral-700 line-clamp-2">{issue.description}</p>
+                  <div className="pt-2 flex items-center justify-between border-t border-black">
+                    <span className="text-[11px] text-black font-semibold flex items-center gap-1">
+                      <Flame className="w-3 h-3 text-emerald-600" /> {issue.upvotes?.length || 0} Upvotes
                     </span>
                     <button
                       onClick={() => onSelectIssue(issue)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white rounded flex items-center space-x-1"
+                      className="px-2.5 py-1 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white border border-black flex items-center gap-1"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>View</span>
@@ -268,11 +258,12 @@ export default function MapView({
         {selectedLocation && (
           <Marker
             position={[selectedLocation.lat, selectedLocation.lng]}
-            icon={createCustomMarkerIcon('Other', 'Pending')}
+            icon={createCustomMarkerIcon('New', 'Pending')}
           >
             <Popup>
-              <div className="text-xs font-bold text-amber-400 p-1">
-                📍 New Report Location Selected
+              <div className="text-xs font-bold text-emerald-700 p-1 flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                <span>New Report Location Selected</span>
               </div>
             </Popup>
           </Marker>
